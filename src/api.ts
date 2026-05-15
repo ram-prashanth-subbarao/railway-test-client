@@ -33,5 +33,14 @@ export const updateTodoStatus = (id: string, status: TodoStatus) =>
     body: JSON.stringify({ status }),
   })
 
+export const updateTodo = (
+  id: string,
+  input: { title?: string; description?: string | null },
+) =>
+  request<Todo>(`/todos/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(input),
+  })
+
 export const deleteTodo = (id: string) =>
   request<void>(`/todos/${id}`, { method: 'DELETE' })

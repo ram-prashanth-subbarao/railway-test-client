@@ -11,6 +11,7 @@ type Props = {
   onDragEnd: () => void
   onDropTodo: (status: TodoStatus) => void
   onDelete: (id: string) => void
+  onEdit: (id: string, input: { title: string; description: string | null }) => Promise<void>
 }
 
 export function Column({
@@ -21,6 +22,7 @@ export function Column({
   onDragEnd,
   onDropTodo,
   onDelete,
+  onEdit,
 }: Props) {
   const [isOver, setIsOver] = useState(false)
 
@@ -49,6 +51,7 @@ export function Column({
             key={todo.id}
             todo={todo}
             onDelete={onDelete}
+            onEdit={onEdit}
             onDragStart={onDragStart}
             onDragEnd={onDragEnd}
             isDragging={draggingId === todo.id}

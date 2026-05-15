@@ -55,6 +55,22 @@ function App() {
     }
   }
 
+  async function handleEdit(
+    id: string,
+    input: { title: string; description: string | null },
+  ) {
+    const previous = todos
+    setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, ...input } : t)))
+    try {
+      const updated = await api.updateTodo(id, input)
+      setTodos((prev) => prev.map((t) => (t.id === id ? updated : t)))
+    } catch (err) {
+      setTodos(previous)
+      setError(err instanceof Error ? err.message : 'Failed to update todo')
+      throw err
+    }
+  }
+
   async function handleDropTodo(status: TodoStatus) {
     if (!draggingId) return
     const id = draggingId
@@ -103,6 +119,7 @@ function App() {
               onDragEnd={() => setDraggingId(null)}
               onDropTodo={handleDropTodo}
               onDelete={handleDelete}
+              onEdit={handleEdit}
             />
           ))}
         </main>

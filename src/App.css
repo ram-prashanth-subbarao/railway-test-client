@@ -204,20 +204,40 @@
   word-break: break-word;
 }
 
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: -2px -2px 0 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.card:hover .card__actions,
+.card:focus-within .card__actions {
+  opacity: 1;
+}
+
+.card__edit,
 .card__delete {
   background: transparent;
   border: none;
-  font-size: 18px;
   line-height: 1;
   color: var(--text-muted);
-  padding: 0 2px;
-  margin: -2px -2px 0 0;
-  opacity: 0;
-  transition: opacity 0.15s, color 0.15s;
+  padding: 2px 4px;
+  transition: color 0.15s;
 }
 
-.card:hover .card__delete {
-  opacity: 1;
+.card__edit {
+  font-size: 13px;
+}
+
+.card__delete {
+  font-size: 18px;
+}
+
+.card__edit:hover {
+  color: var(--accent);
 }
 
 .card__delete:hover {
@@ -230,4 +250,87 @@
   color: var(--text-muted);
   line-height: 1.4;
   word-break: break-word;
+}
+
+.card--editing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.card--editing:active {
+  cursor: default;
+}
+
+.card__edit-title,
+.card__edit-description {
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.card__edit-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.card__edit-description {
+  font-size: 13px;
+  resize: vertical;
+  min-height: 56px;
+  font-family: inherit;
+}
+
+.card__edit-title:focus,
+.card__edit-description:focus {
+  border-color: var(--accent);
+}
+
+.card__edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.card__edit-cancel,
+.card__edit-save {
+  padding: 5px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.card__edit-cancel:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.card__edit-save {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.card__edit-save:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.card__edit-cancel:disabled,
+.card__edit-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
