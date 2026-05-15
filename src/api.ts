@@ -1,4 +1,4 @@
-import type { Todo, TodoStatus } from './types'
+import type { Comment, Todo, TodoStatus } from './types'
 
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 
@@ -35,3 +35,15 @@ export const updateTodoStatus = (id: string, status: TodoStatus) =>
 
 export const deleteTodo = (id: string) =>
   request<void>(`/todos/${id}`, { method: 'DELETE' })
+
+export const listComments = (todoId: string) =>
+  request<Comment[]>(`/todos/${todoId}/comments`)
+
+export const createComment = (todoId: string, body: string) =>
+  request<Comment>(`/todos/${todoId}/comments`, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
+  })
+
+export const deleteComment = (commentId: string) =>
+  request<void>(`/comments/${commentId}`, { method: 'DELETE' })
