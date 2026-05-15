@@ -17,3 +17,10 @@ export type Todo = {
   created_at: string
   updated_at: string
 }
+
+export type Comment = {
+  id: string
+  todo_id: string
+  body: string
+  created_at: string
+}
